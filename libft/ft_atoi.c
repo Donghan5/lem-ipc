@@ -6,7 +6,7 @@
 /*   By: donghank <donghank@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/20 11:41:41 by donghank          #+#    #+#             */
-/*   Updated: 2024/05/27 13:11:39 by donghank         ###   ########.fr       */
+/*   Updated: 2026/12/24 01:18:34 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,17 +33,23 @@ static int	ft_space_negative(const char *str, int *ptr)
 
 int	ft_atoi(const char *str)
 {
-	int	i;
-	int	sign;
-	int	result;
+	int		i;
+	int		sign;
+	long	result;
 
 	i = 0;
 	result = 0;
 	sign = ft_space_negative(str, &i);
 	while (str[i] >= '0' && str[i] <= '9')
 	{
+		if (result > (LONG_MAX - (str[i] - '0')) / 10)
+		{
+			if (sign == -1)
+				return ((int)LONG_MIN);
+			return ((int)LONG_MAX);
+		}
 		result = result * 10 + (str[i] - '0');
 		i++;
 	}
-	return (sign * result);
+	return ((int)(sign * result));
 }

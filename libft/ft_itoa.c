@@ -6,19 +6,19 @@
 /*   By: donghank <donghank@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2024/05/20 11:42:37 by donghank          #+#    #+#             */
-/*   Updated: 2024/05/24 11:33:37 by donghank         ###   ########.fr       */
+/*   Updated: 2026/12/24 01:18:34 by donghank         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static size_t	num_len(int n)
+static size_t	num_len(long n)
 {
 	size_t	i;
 
 	i = 0;
 	if (n < 0)
-		n *= -1;
+		n = -n;
 	if (n == 0)
 		return (1);
 	while (n)
